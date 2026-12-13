@@ -1,0 +1,27 @@
+:host {
+    display: block;
+    height: 100%;
+}
+
+.main {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+
+    header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0.5rem 1rem;
+    }
+
+    h1 {
+        margin: 0;
+        font-size: 1.25rem;
+    }
+
+    app-selector-screen {
+        flex: 1;
+        min-height: 0;
+    }
+}

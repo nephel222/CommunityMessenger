@@ -39,6 +39,10 @@ testem.log
 /typings
 __screenshots__/
 
+# Keep legacy local credential files out of the repository
+/.credentials.local.json
+.credentials.local.example.json
+
 # System files
 .DS_Store
 Thumbs.db

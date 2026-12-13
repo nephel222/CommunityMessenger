@@ -1,0 +1,9 @@
+<div id="overlay">
+    @for(child of groupData().children| keyvalue ; track child.key){
+        <app-selector-item
+            [key]="child.key"
+            [selectorParts]="selectorParts()"
+            [attr.data-selector-key]="child.key"
+            [ngStyle]="{ left: `${50 - child.value.position.x}%`, top: `${45 - child.value.position.y}%`}"></app-selector-item>
+    }
+</div>

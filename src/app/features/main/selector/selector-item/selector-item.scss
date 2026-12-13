@@ -1,0 +1,24 @@
+:host{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-size: 70%;
+}
+.selector-body{
+    width: min(6em, 15vw);
+    background-position: center;
+    background-size: 100%;
+    .remote-icon{
+        width: 100%;
+        aspect-ratio: 1;
+        object-fit: cover;
+    }
+    div:has(.image-text){
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        .image-text{
+            position: absolute;
+        }
+    }
+}

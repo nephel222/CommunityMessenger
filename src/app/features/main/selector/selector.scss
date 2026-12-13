@@ -1,0 +1,55 @@
+:host{
+    display: block;
+    height: 100%;
+
+    #selector-screen{
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        #selector-grid{
+            flex: 1;
+            position: relative;
+            
+            app-selector-group, #number-selector{
+                position: absolute;
+                transform: translate(-50%, -50%);
+
+                &#number-selector{
+                    display: flex;
+                    flex-direction: column;
+                    align-items: center;
+                    font-size: 70%;
+                    button{
+                        width: 100%;
+                        height: 100%;
+                        container-type: inline-size;
+                        padding: 0;
+                        mat-icon{
+                            width: 100%;
+                            height: 100%;
+                            font-size: clamp(1rem, 90cqw, 10vw)
+                        }
+                    }
+                }
+
+                &.users{
+                    filter: hue-rotate(300deg);
+                }
+            }
+            
+        }
+        #message-area{
+            flex: 0;
+            padding: 0 2em;
+            mat-form-field{
+                width: 100%;
+            }
+        }
+        app-selector-overlay{
+            position: absolute;
+            height: 100%;
+            width: 100%;
+            background-color: hsla(0, 20%, 0%, 0.5);
+        }
+    }
+}

@@ -1,0 +1,74 @@
+<form (submit)="save($event)">
+    <h2 mat-dialog-title>Settings</h2>
+    <mat-dialog-content>
+        <div id="webhook-form">
+            <h4>Webhook URL</h4>
+            <mat-form-field>
+                <mat-label>Webhook URL</mat-label>
+                <input matInput type="url" autocomplete="url" [formField]="settingsForm.webhookUrl">
+            </mat-form-field>
+            @let currentError = error() || initializationError() || persistenceError();
+            @if(currentError){
+                <p class="error" role="alert">{{ currentError }}</p>
+            }
+        </div>
+        <div id="users-form">
+            <h4>Users</h4>
+            <div id="users-content">
+                <ul>
+                    @for(user of formModel().users; track $index){
+                        @if($index > 0){
+                            <mat-divider></mat-divider>
+                        }
+                        <li>
+                            <div class="user-content-top">
+                                <mat-form-field>
+                                    <mat-label>DiscordユーザーID</mat-label>
+                                    <input matInput type="text" placeholder="Discord user ID"
+                                        [value]="user.id" (input)="updateUser($index, 'id', $event)">
+                                </mat-form-field>
+                                <button matIconButton type="button" (click)="removeUser($index)">
+                                    <mat-icon>delete_forever</mat-icon>
+                                </button>
+                            </div>
+                            <mat-form-field>
+                                <mat-label>ユーザー名</mat-label>
+                                <input matInput type="text" placeholder="ユーザー名"
+                                    [value]="user.displayName" (input)="updateUser($index, 'displayName', $event)">
+                            </mat-form-field>
+                            <mat-form-field>
+                                <mat-label>アイコン画像URL（任意）</mat-label>
+                                <input matInput type="url" placeholder="https://..."
+                                    [value]="user.iconUrl ?? ''" (input)="updateUser($index, 'iconUrl', $event)">
+                            </mat-form-field>
+                        </li>
+                    }
+                </ul>
+                <button matIconButton type="button" (click)="addUser()">
+                    <mat-icon>add</mat-icon>
+                </button>
+            </div>
+        </div>
+        <mat-accordion>
+            <mat-expansion-panel>
+                <mat-expansion-panel-header>
+                    <mat-panel-title>設定JSONの入出力</mat-panel-title>
+                </mat-expansion-panel-header>
+                <p>有効なJSONを入力すると、このダイアログ内の設定に反映されます。保存するまでは適用されません。</p>
+                <mat-form-field>
+                    <mat-label>設定JSON</mat-label>
+                    <textarea matInput rows="10" [value]="settingsJson()"
+                        (input)="importSettingsJson($event)"></textarea>
+                </mat-form-field>
+                @if(jsonError()){
+                    <p class="error" role="alert">{{ jsonError() }}</p>
+                }
+                <button mat-button type="button" (click)="exportSettingsJson()">JSONを出力</button>
+            </mat-expansion-panel>
+        </mat-accordion>
+    </mat-dialog-content>
+    <mat-dialog-actions align="end">
+        <button mat-button type="button" (click)="close()">キャンセル</button>
+        <button mat-flat-button type="submit">保存</button>
+    </mat-dialog-actions>
+</form>

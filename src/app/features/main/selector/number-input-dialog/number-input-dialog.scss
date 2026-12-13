@@ -1,0 +1,32 @@
+.body{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+
+    .number{
+        display: flex;
+        flex-direction: column;
+        p{
+            padding: 1em;
+            height: 2em;
+            overflow: hidden;
+        }
+        .num-pad{
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+        }
+        .buttons{
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: center;
+        }
+    }
+    
+    .word{
+        padding: 0.25em;
+        display: flex;
+        flex-direction: column;
+        gap: 1em;
+    }
+}

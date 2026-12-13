@@ -1,0 +1,15 @@
+<div class="selector-body" [style.background-image]="display().image ? `url(assets/${display().image}.png)` : (display().iconUrl ? `url(${display().iconUrl})` : '')">
+    <div style="user-select: none;">
+        @if(display().image){
+            <p class="image-text">{{ display().name }}</p>
+        } @else if(display().iconUrl) {
+            
+        } @else {
+            <p>{{ display().name }}</p>
+        }
+    </div>
+</div>
+<!-- ユーザーだけテキストが見づらいから特別処置 -->
+@if(display().iconUrl){
+    {{ display().name }}
+}

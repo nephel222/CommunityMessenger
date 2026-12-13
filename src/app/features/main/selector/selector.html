@@ -1,0 +1,44 @@
+<div id="selector-screen">
+    <div id="selector-grid">
+        @for(selector of selectors() | keyvalue ; track selector.key){
+            <app-selector-group
+                [class]="selector.key"
+                [key]="selector.key"
+                [ngStyle]="{ top: `${50 - selector.value.position.y}%`, left: `${50 + selector.value.position.x}%` }"
+                (pointerDown)="openGroup(selector.key, $event)">
+            </app-selector-group>
+        }
+        <div id="number-selector" [ngStyle]="{ top: '80%', left: '50%' , 'filter': 'hue-rotate(240deg)'}">
+            <div class="selector-body">
+                <button matIconButton (click)="openNumberDialog()">
+                    <mat-icon fontSet="material-symbols-rounded">dialpad</mat-icon>
+                </button>
+            </div>
+            数値
+        </div>
+    </div>
+    <div id="message-area">
+        <form (submit)="submitText($event)">
+            <mat-form-field>
+                <input matInput type="text" placeholder="テキストメッセージを入力" [formField]="selectorForm">
+                <button matSuffix mat-icon-button type="submit" aria-label="送信">
+                    <mat-icon>send</mat-icon>
+                </button>
+            </mat-form-field>
+        </form>
+        @if(messageSender.connectionError(); as error){
+            <p role="alert">{{ error }}</p>
+        }
+    </div>
+    @let openedSelector = openedSelectorGroup();
+    @if( openedSelector ){
+        <app-selector-overlay
+            [groupData]="openedSelector"
+            [selectorParts]="selectorParts()"
+            [pointerId]="openedPointerId()"
+            (selection)="sendMessage($event)"
+            (pointerLeave)="closeGroup()">
+            
+        </app-selector-overlay>
+    }
+</div>

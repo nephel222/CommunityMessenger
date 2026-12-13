@@ -1,0 +1,35 @@
+:host {
+    display: block;
+}
+
+form {
+    min-width: 0;
+}
+
+mat-form-field {
+    width: 100%;
+}
+
+.error {
+    color: #b3261e;
+}
+
+#users-form{
+    #users-content{
+        padding-left: 1em;
+        padding-top: 1em;
+        ul{
+            display: flex;
+            flex-direction: column;
+            gap: 1em;
+            li{
+                list-style: none;
+                .user-content-top{
+                    display: flex;
+                    flex-direction: row;
+                    align-items: center;
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,29 @@
+<div class="body">
+    @if(messageSender.connectionError(); as error){
+        <p role="alert">{{ error }}</p>
+    }
+    <div class="number">
+        <p>{{value()}}</p>
+        <div class="num-pad">
+            @for(num of arr; track $index){
+                <button matButton (click)="addValue(($index+1).toString())">{{ ($index+1) }}</button>
+            }
+            <button matButton (click)="addValue('.')">.</button>
+            <button matButton (click)="addValue('0')">0</button>
+            <button matButton (click)="addValue('/')">/</button>
+            <button matButton (click)="addValue('%')">%</button>
+            <button matButton (click)="addValue('個')">個</button>
+        </div>
+        <div class="buttons">
+            <button matIconButton (click)="backspace()">
+                <mat-icon>backspace</mat-icon>
+            </button>
+            <button matButton (click)="submit(value())">送信</button>
+        </div>
+    </div>
+    <div class="word">
+        <button matButton="tonal" (click)="submit('ハイ')">ハイ</button>
+        <button matButton="tonal" (click)="submit('ロー')">ロー</button>
+        <button matButton="tonal" (click)="submit('無し')">無し</button>
+    </div>
+</div>
